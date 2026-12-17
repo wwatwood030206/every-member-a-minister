@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every Member a Minister | Anchor Baptist Church</title>
+<meta name="claude:search" content="A mobile-friendly ministry involvement and skills checklist for Anchor Baptist Church in Salt Lake City, built around the yearly theme Every Member a Minister. Members pick the ministries they serve in or want to join, tick their skills, then send their answers to the church office by email. Looks like a clean church sign-up form.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--ink:#14233a;--mute:#566a80;--line:#d3dce6;--accent:#1b3a5c;--on-accent:#fff;--brass:#a8741a;--focus:#2a6fc0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1828;--card:#152338;--ink:#e8eef6;--mute:#9db0c6;--line:#2a3d56;--accent:#d9b46a;--on-accent:#1a1405;--brass:#d9b46a;--focus:#7fb2ee}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1828;--card:#152338;--ink:#e8eef6;--mute:#9db0c6;--line:#2a3d56;--accent:#d9b46a;--on-accent:#1a1405;--brass:#d9b46a;--focus:#7fb2ee}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:24px 18px 48px}
+.church{margin:0 0 4px;color:var(--mute);font-size:15px;font-weight:500}
+h1{font:700 clamp(32px,9vw,46px)/1.05 Newsreader,Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.01em}
+.rule{height:3px;width:56px;background:var(--brass);border:0;margin:0 0 20px}
+.prog{display:flex;gap:6px;margin:0 0 6px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--accent)}
+.stepname{color:var(--mute);font-size:14px;margin:0 0 20px}
+h2{font:700 24px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px}
+.step{display:none}.step.show{display:block}
+label.f{display:block;font-weight:600;margin:0 0 14px}
+label.f span{display:block;margin-bottom:5px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 13px}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.min{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.min b{display:block;margin-bottom:8px;font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button{font:inherit;cursor:pointer}
+.seg button,.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:9px 6px;font-size:15px;line-height:1.2}
+.chip{padding:8px 13px;border-radius:999px}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.group{margin:0 0 20px}
+.group h3{font-size:16px;margin:0 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.nav{display:flex;gap:10px;margin-top:26px}
+.btn{flex:1;border:0;border-radius:12px;padding:14px 16px;font-weight:600;text-align:center;text-decoration:none;display:block}
+.btn.p{background:var(--accent);color:var(--on-accent)}
+.btn.s{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.err{color:#b3261e;font-size:15px;margin:-6px 0 12px;display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ff9a90}}
+:root[data-theme="dark"] .err{color:#ff9a90}
+.preview{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:220px}
+.note{color:var(--mute);font-size:15px;margin:10px 0 0}
+.done{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="church">Anchor Baptist Church · Salt Lake City</p>
+<h1>Every Member a Minister</h1>
+<hr class="rule">
+<div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+<p class="stepname" id="stepname"></p>
+
+<section class="step" id="s0">
+<h2>Let’s find your place to serve</h2>
+<p class="lead">This takes about three minutes. Your answers help our leaders connect you with the right ministry.</p>
+<label class="f"><span>Your name</span><input type="text" id="name" autocomplete="name"></label>
+<div class="err" id="nameerr">Enter your name to continue.</div>
+<label class="f"><span>Phone</span><input type="tel" id="phone" autocomplete="tel"></label>
+<label class="f"><span>Email</span><input type="email" id="email" autocomplete="email"></label>
+</section>
+
+<section class="step" id="s1">
+<h2>Ministries</h2>
+<p class="lead">For each ministry, tell us if you serve there now or would like to. Skip any that don’t apply.</p>
+<div id="mins"></div>
+</section>
+
+<section class="step" id="s2">
+<h2>Your skills</h2>
+<p class="lead">Tap everything you can do, even if you’re not sure it’s “ministry.” God uses ordinary skills.</p>
+<div id="skills"></div>
+<label class="f"><span>Anything else you can do?</span><input type="text" id="otherskill"></label>
+</section>
+
+<section class="step" id="s3">
+<h2>Almost done</h2>
+<label class="f"><span>Anything we should know?</span><textarea id="notes"></textarea></label>
+<h2 style="margin-top:26px">Send to church</h2>
+<p class="lead">This opens an email to the church office with your answers filled in. Check it, then press send.</p>
+<textarea class="preview" id="preview" readonly aria-label="Your message"></textarea>
+<div class="nav" style="margin-top:12px">
+<a class="btn p" id="send" href="#">Send to church</a>
+<button class="btn s" id="copy" type="button">Copy answers</button>
+</div>
+<p class="note" id="copynote" role="status"></p>
+<div class="done" id="done">If your email app didn’t open, tap Copy answers and send them to office@anchorbaptistslc.org, or hand them to a staff member on Sunday.</div>
+</section>
+
+<div class="nav">
+<button class="btn s" id="back" type="button">Back</button>
+<button class="btn p" id="next" type="button">Next</button>
+</div>
+</div>
+
+<script>
+var TO="office@anchorbaptistslc.org";
+var MINS=["Academy","University Outreach","Sunday school teaching","Bus","Choir","Orchestra","Teens","Nursery","Greeting team","Security","Translation","Media"];
+var MLAB=["Serving now","Interested","Not now"];
+var SKILLS=[
+["Teaching and speaking",["Teach a class","Speak or preach","Tutoring","Certified teacher"]],
+["Music",["Sing","Piano","Other instrument","Lead music"]],
+["Tech and media",["Video or livestream","Photography","Graphic design","Website help","Computers and IT"]],
+["Hands-on",["Construction","Electrical","Plumbing","Auto or bus mechanic","Landscaping","Painting","Cleaning"]],
+["Hospitality",["Cooking","Greeting and ushering","Event planning","Hosting in my home"]],
+["Care",["Visiting the sick","Prayer","Counseling or listening","Medical or nursing"]],
+["Kids and teens",["Nursery","Children’s classes","Teen mentoring","Coaching or sports"]],
+["Office and finance",["Administration","Bookkeeping","Writing or editing","Fundraising"]],
+["Driving",["Bus driver or CDL","Van or car rides"]],
+["Languages",["Spanish","Sign language","Another language"]]
+];
+var S={min:{},skills:{}},step=0;
+var NAMES=["About you","Ministries","Skills","Review and send"];
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+
+MINS.forEach(function(m){
+ var box=el("div","min"),b=el("b","",m),seg=el("div","seg");
+ MLAB.forEach(function(l){
+  var btn=el("button","",l);btn.type="button";btn.setAttribute("aria-pressed","false");
+  btn.onclick=function(){
+   var on=btn.getAttribute("aria-pressed")==="true";
+   Array.prototype.forEach.call(seg.children,function(x){x.setAttribute("aria-pressed","false")});
+   if(on){delete S.min[m]}else{btn.setAttribute("aria-pressed","true");S.min[m]=l}
+  };
+  seg.appendChild(btn)
+ });
+ box.appendChild(b);box.appendChild(seg);$("mins").appendChild(box)
+});
+function chip(parent,label,store){
+ var c=el("button","chip",label);c.type="button";c.setAttribute("aria-pressed","false");
+ c.onclick=function(){var on=c.getAttribute("aria-pressed")==="true";c.setAttribute("aria-pressed",on?"false":"true");if(on)delete store[label];else store[label]=1};
+ parent.appendChild(c)
+}
+SKILLS.forEach(function(g){
+ var d=el("div","group"),h=el("h3","",g[0]),cs=el("div","chips");
+ g[1].forEach(function(s){chip(cs,s,S.skills)});
+ d.appendChild(h);d.appendChild(cs);$("skills").appendChild(d)
+});
+
+function message(){
+ var L=[],v=function(i){return $(i).value.trim()};
+ L.push("Every Member a Minister response","");
+ L.push("Name: "+v("name"));
+ if(v("phone"))L.push("Phone: "+v("phone"));
+ if(v("email"))L.push("Email: "+v("email"));
+ var now=[],int=[];
+ MINS.forEach(function(m){if(S.min[m]==="Serving now")now.push(m);else if(S.min[m]==="Interested")int.push(m)});
+ L.push("","Serving now: "+(now.join(", ")||"none listed"));
+ L.push("Interested in: "+(int.join(", ")||"none listed"));
+ var sk=Object.keys(S.skills);if(v("otherskill"))sk.push(v("otherskill"));
+ L.push("","Skills: "+(sk.join(", ")||"none listed"));
+ if(v("notes"))L.push("","Notes: "+v("notes"));
+ return L.join("\n")
+}
+function refresh(){
+ var m=message();$("preview").value=m;
+ $("send").href="mailto:"+TO+"?subject="+encodeURIComponent("Every Member a Minister: "+$("name").value.trim())+"&body="+encodeURIComponent(m.replace(/\n/g,"\r\n"))
+}
+function show(n){
+ step=n;
+ for(var i=0;i<4;i++){$("s"+i).classList.toggle("show",i===n);$("prog").children[i].classList.toggle("on",i<=n)}
+ $("stepname").textContent="Step "+(n+1)+" of 4: "+NAMES[n];
+ $("back").style.display=n===0?"none":"";
+ $("next").style.display=n===3?"none":"";
+ if(n===3)refresh();
+ try{window.scrollTo(0,0)}catch(e){}
+}
+$("next").onclick=function(){
+ if(step===0&&!$("name").value.trim()){$("nameerr").style.display="block";$("name").focus();return}
+ $("nameerr").style.display="none";show(step+1)
+};
+$("back").onclick=function(){show(step-1)};
+["notes","otherskill"].forEach(function(i){$(i).addEventListener("input",refresh)});
+$("send").addEventListener("click",function(){refresh();$("done").style.display="block"});
+$("copy").onclick=function(){
+ var t=$("preview").value,ok=false;
+ function fallback(){try{$("preview").focus();$("preview").select();ok=document.execCommand("copy")}catch(e){}$("copynote").textContent=ok?"Copied. Paste it into an email or text.":"Select the text above and copy it."}
+ try{navigator.clipboard.writeText(t).then(function(){$("copynote").textContent="Copied. Paste it into an email or text."},fallback)}catch(e){fallback()}
+ $("done").style.display="block"
+};
+show(0);
+</script>
+</body>
+</html>
